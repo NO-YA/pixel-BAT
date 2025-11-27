@@ -1,0 +1,135 @@
+/* Reset & layout */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+
+/* Screen reader only text */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Center page content and provide a night-sky container */
+.sky {
+  min-height: 100vh;
+  width: 100%;
+  display: block;
+  background: radial-gradient(ellipse at bottom, #071025 0%, #0a0912 40%, #000000 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Bat container - will fly across the screen */
+.bat {
+  position: absolute;
+  left: -140px; /* start off-screen */
+  top: 45vh;
+  width: 120px;  /* matches SVG viewBox width */
+  height: 60px;  /* matches SVG viewBox height */
+  transform-origin: center;
+  animation: none; /* disable large flying animation when using sprite */
+}
+
+/* Sprite box to emulate a small game-style panel */
+.sprite-box {
+  width: 160px;
+  height: 160px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.08));
+  border: 3px solid rgba(255,255,255,0.06);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: calc(50% - 80px);
+  top: calc(50% - 80px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  z-index: 20;
+}
+
+.sprite { width: 128px; height: 128px; display: block; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.25)); animation: bob 2500ms ease-in-out infinite; }
+.sprite svg { width: 128px; height: 128px; image-rendering: auto; shape-rendering: auto; }
+.sprite svg rect { image-rendering: auto; }
+
+/* Wing animation in discrete steps (pixel/frame style) */
+.sprite svg .wing { transform-box: fill-box; transform-origin: 22px 36px; animation: wing-flap-smooth 420ms ease-in-out infinite; }
+.sprite svg .wing-right { transform-origin: 42px 36px; animation-direction: reverse; }
+
+/* Pupils blink: steps for crisp pixel blink */
+.sprite svg .pupil { animation: blink 1800ms steps(1) infinite; }
+@keyframes blink { 0%, 92% { opacity: 1; } 95%, 100% { opacity: 0; } }
+
+/* Add subtle 'pixel' shading on wings using small rects (CSS fallback) */
+.sprite svg .wing rect { opacity: 0.98; }
+.sprite svg .wing { will-change: transform; }
+.sprite { will-change: transform; }
+
+/* Small drop shadow for the sprite box (simulated pixel shadow) */
+/* previous pixel-style outline removed in Switch mode */
+
+@keyframes wing-flap-smooth {
+  0% { transform: rotate(-25deg) translateY(-1px) scaleY(1); }
+  25% { transform: rotate(-10deg) translateY(-0.5px) scaleY(0.96); }
+  50% { transform: rotate(0deg) translateY(0px) scaleY(0.92); }
+  75% { transform: rotate(10deg) translateY(-0.5px) scaleY(0.96); }
+  100% { transform: rotate(25deg) translateY(-1px) scaleY(1); }
+}
+
+@keyframes bob {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Inline SVG handling */
+.bat svg { display: block; width: 120px; height: 60px; }
+.bat svg path, .bat svg ellipse { shape-rendering: geometricPrecision; image-rendering: auto; }
+.bat svg .wing { transform-box: fill-box; }
+.bat svg .wing-left { transform-origin: 44px 32px; animation: flap-left 0.26s ease-in-out infinite alternate; }
+.bat svg .wing-right { transform-origin: 76px 32px; animation: flap-right 0.26s ease-in-out infinite alternate; }
+.bat svg .bat-body { pointer-events: none; }
+
+/* Flapping animations (rotate wings around shoulder points) */
+@keyframes flap-left {
+  from { transform: rotate(20deg); }
+  to { transform: rotate(-18deg); }
+}
+@keyframes flap-right {
+  from { transform: rotate(-20deg); }
+  to { transform: rotate(18deg); }
+}
+
+/* Fly across the screen with a gentle bob */
+@keyframes fly {
+  0% { left: -140px; top: 55vh; transform: translateY(0) scale(1); }
+  20% { top: 45vh; transform: translateY(-8px) scale(0.98); }
+  50% { left: 50vw; top: 30vh; transform: translateY(-12px) scale(1.04) rotate(2deg); }
+  80% { top: 42vh; transform: translateY(-6px) scale(0.98) rotate(-2deg); }
+  100% { left: calc(100vw + 140px); top: 48vh; transform: translateY(0) scale(1); }
+}
+
+/* Pause animations when hovering/focusing - useful for inspecting */
+.bat:hover { animation-play-state: paused; }
+.bat:hover svg .wing,
+.bat:focus svg .wing { animation-play-state: paused; }
+
+/* Allow pausing the Switch-like sprite on hover/focus */
+.sprite-box:hover .sprite { animation-play-state: paused; }
+.sprite-box:hover .sprite svg .wing,
+.sprite-box:focus .sprite svg .wing { animation-play-state: paused; }
+
+/* Add some very subtle stars */
+.sky::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(white 1px, transparent 1px), radial-gradient(white 1px, transparent 1px);
+  background-size: 160px 160px, 90px 90px;
+  background-position: 10% 10%, 60% 30%;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* Accessibility - prefer-reduced-motion respects */
+@media (prefers-reduced-motion: reduce) {
+  .bat, .bat svg .wing, .sprite svg .wing, .sprite { animation: none !important; }
+}
+

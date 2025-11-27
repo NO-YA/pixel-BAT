@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>good BAT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sky">
+        <div class="sprite-box" aria-labelledby="bat-label">
+            <span id="bat-label" class="sr-only">Animated front-facing bat (Switch-style)</span>
+            <div class="sprite sprite-switch">
+                <!-- Higher-resolution stylized SVG (Switch-like appearance) -->
+                <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+                    <!-- defs and wings (wings drawn first so the body appears on top) -->
+                        <defs>
+                            <linearGradient id="bodyGrad" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0%" stop-color="#2d2d2d" />
+                                <stop offset="100%" stop-color="#181818" />
+                            </linearGradient>
+                            <linearGradient id="wingGrad" x1="0" x2="1" y1="0" y2="1">
+                                <stop offset="0%" stop-color="#2c2c2c" />
+                                <stop offset="100%" stop-color="#141414" />
+                            </linearGradient>
+                        </defs>
+                        <g class="wing wing-left" fill="url(#wingGrad)">
+                            <path d="M32 36 l-26 -2 q 6 -6 12 -8 q 6 2 14 10z"/>
+                        </g>
+                        <g class="wing wing-right" fill="url(#wingGrad)" transform="translate(64,0) scale(-1,1)">
+                            <path d="M32 36 l-26 -2 q 6 -6 12 -8 q 6 2 14 10z"/>
+                        </g>
+                    <!-- Eyes and body for front-facing bat -->
+                    <!-- body, ears, eyes, and fangs - front facing -->
+                    <g class="ear" fill="#2b2b2b">
+                        <path d="M22 14 l6 -8 q 2 -2 6 0 l6 8" />
+                    </g>
+                    <g class="bat-body" fill="url(#bodyGrad)">
+                        <!-- body (rounded) -->
+                        <ellipse cx="32" cy="36" rx="10" ry="9" />
+                        <!-- eyes (white) and pupils (dark) -->
+                        <circle cx="27" cy="31" r="2.2" fill="#fff" />
+                        <circle cx="37" cy="31" r="2.2" fill="#fff" />
+                        <circle cx="27" cy="31" r="0.9" class="pupil" fill="#111" />
+                        <circle cx="37" cy="31" r="0.9" class="pupil" fill="#111" />
+                        <!-- small fangs -->
+                        <rect x="28" y="40" width="2" height="3" fill="#fff" />
+                        <rect x="34" y="40" width="2" height="3" fill="#fff" />
+                    </g>
+                    <!-- end svg -->
+                </svg>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
